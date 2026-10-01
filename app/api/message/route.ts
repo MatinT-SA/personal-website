@@ -29,13 +29,14 @@ export async function POST(request: Request): Promise<NextResponse> {
             },
         });
 
-        const senderFullName = `${name || "Unknown"} ${familyname || ""}`.trim();
+        const senderFullName =
+            `${name || "Unknown"} ${familyname || ""}`.trim();
 
         const mailOptions = {
             from: `"${senderFullName}" <${process.env.EMAIL_USER}>`,
             replyTo: email,
             to: process.env.EMAIL_USER,
-            subject: `New Message from ${senderFullName} on my personal website`,
+            subject: `[Personal Website] New message from ${senderFullName}`,
             text: `
         Name: ${name || "N/A"}
         Family Name: ${familyname || "N/A"}
