@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import type { Viewport } from "next";
+import { headers } from "next/headers";
 
 import "@/app/styles/global.css";
 import Header from "./components/header/Header";
@@ -10,14 +11,18 @@ export const viewport: Viewport = {
     themeColor: THEME_COLOR,
 };
 
-export default function LocaleLayout({ children }: { children: ReactNode }) {
+export default async function LocaleLayout({
+    children,
+}: {
+    children: ReactNode;
+}) {
+    const requestHeaders = await headers();
+    const locale = requestHeaders.get("x-app-locale") ?? "fa";
+    const direction = locale === "fa" ? "rtl" : "ltr";
+
     return (
-        <html>
-            <body
-                className="antialiased
-                    bg-linear-to-r from-white to-[#ffe6ff]
-                    overflow-x-hidden text-black font-shabnam"
-            >
+        <html lang={locale} dir={direction}>
+            <body className="antialiased bg-linear-to-r from-white to-[#ffe6ff] overflow-x-hidden text-black font-shabnam">
                 <Header />
                 {children}
                 <SpeedInsights />

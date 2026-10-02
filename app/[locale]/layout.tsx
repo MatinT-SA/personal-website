@@ -9,7 +9,9 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 import { notFound } from "next/navigation";
 
 function isAppLocale(locale: string): locale is AppLocale {
-    return routing.locales.some((supportedLocale) => supportedLocale === locale);
+    return routing.locales.some(
+        (supportedLocale) => supportedLocale === locale,
+    );
 }
 
 async function getMessages(locale: AppLocale) {
@@ -80,19 +82,12 @@ export default async function LocalizedLayout({
     setRequestLocale(locale);
 
     return (
-        <html lang={locale} dir={direction} className="scroll-smooth">
-            <body
-                className={`antialiased
-                    bg-linear-to-r from-white to-[#ffe6ff]
-                    overflow-x-hidden text-black font-shabnam`}
-            >
-                <NextIntlClientProvider locale={locale} messages={messages}>
-                    <div id="home" className="scroll-mt-52">
-                        {children}
-                    </div>
-                    <LocaleSwitcher />
-                </NextIntlClientProvider>
-            </body>
-        </html>
+        <NextIntlClientProvider locale={locale} messages={messages}>
+            <div id="home" className="scroll-mt-52">
+                {children}
+            </div>
+
+            <LocaleSwitcher />
+        </NextIntlClientProvider>
     );
 }
