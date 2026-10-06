@@ -21,6 +21,7 @@ export default function ContactCard({
     const cardRef = useRef<HTMLDivElement>(null);
 
     const isLink = Boolean(href && href !== "#");
+    const isExternalLink = href?.startsWith("http") ?? false;
 
     useEffect(() => {
         const handleOutsidePointer = (event: PointerEvent) => {
@@ -92,17 +93,13 @@ export default function ContactCard({
                 </span>
             </div>
 
-            {isLink && (
+            {isLink && href && (
                 <a
                     href={href}
                     onClick={handleLinkClick}
                     className="absolute inset-0 z-10"
-                    target={href.startsWith("http") ? "_blank" : undefined}
-                    rel={
-                        href.startsWith("http")
-                            ? "noopener noreferrer"
-                            : undefined
-                    }
+                    target={isExternalLink ? "_blank" : undefined}
+                    rel={isExternalLink ? "noopener noreferrer" : undefined}
                     aria-label={title}
                 >
                     <span className="sr-only">{title}</span>

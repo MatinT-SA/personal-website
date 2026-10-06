@@ -78,7 +78,6 @@ export default async function LocalizedLayout({
     }
 
     const messages = await getMessages(locale);
-    const direction = locale === "fa" ? "rtl" : "ltr";
     setRequestLocale(locale);
 
     return (
