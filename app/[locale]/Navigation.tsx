@@ -79,7 +79,16 @@ export default function Navigation({ dir }: NavigationProps) {
                     rect.bottom > window.innerHeight / 2
                 );
             });
-            if (current) setActiveSection(current.id);
+            if (current) {
+                setActiveSection(current.id);
+            } else if (
+                // Home section has no id (the #home div lives in layout.tsx),
+                // so treat "above the first tracked section" as Home.
+                window.scrollY <= 0 ||
+                sections[0].getBoundingClientRect().top > window.innerHeight / 2
+            ) {
+                setActiveSection("home");
+            }
         };
 
         window.addEventListener("scroll", onScroll, { passive: true });
