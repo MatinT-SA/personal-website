@@ -60,6 +60,7 @@ export default function SkillsCircle({ data, onSliceClick }: SkillsCircleProps) 
                         ))}
                     </Pie>
                     <Tooltip
+                        wrapperStyle={{ zIndex: 20 }}
                         formatter={(value, _name, item) => {
                             const categoryName = item.payload.name;
                             const skillCount = item.payload.value;
