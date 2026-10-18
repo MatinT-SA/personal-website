@@ -210,13 +210,13 @@
     },
     "seo": {
         "home": {
-            "title": "Matin Taherzadeh | Frontend Developer",
-            "description": "Professional portfolio of Mohammad Matin Taherzadeh Shah Abadi. 6+ years of experience in building modern user interfaces and high-quality web projects.",
-            "keywords": "Matin Taherzadeh, Matin, Taherzadeh, Mohammad Matin Taherzadeh Shah Abadi, Shah Abadi, Frontend Developer, Web Developer"
+            "title": "Matin Taherzadeh | Frontend Developer (React, Next.js, TypeScript)",
+            "description": "Portfolio of Matin Taherzadeh — frontend developer focused on React, Next.js, TypeScript, and Tailwind CSS, building responsive bilingual web interfaces.",
+            "keywords": "Matin Taherzadeh, Frontend Developer, React, Next.js, TypeScript, Tailwind CSS, portfolio"
         },
         "experience": {
             "title": "Matin Taherzadeh | Work Experience",
-            "description": "Professional timeline and project history of Mohammad Matin Taherzadeh Shah Abadi."
+            "description": "Professional timeline and project history of Matin Taherzadeh."
         }
     }
 }
